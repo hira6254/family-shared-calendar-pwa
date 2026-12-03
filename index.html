@@ -1075,7 +1075,7 @@
             if (mName === "apiScanPrintImage" && localStorage.getItem("family_cal_gemini_key")) {
               var gKey = localStorage.getItem("family_cal_gemini_key");
               var b64 = restArgs[0], mime = restArgs[1] || "image/jpeg";
-              fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+              fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
                 body: JSON.stringify({
@@ -2332,7 +2332,7 @@
       var reader = new FileReader();
       reader.onload = function(e) {
         var b64 = e.target.result.split(",")[1];
-        fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent", {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
           body: JSON.stringify({
